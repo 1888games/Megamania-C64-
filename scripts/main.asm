@@ -70,6 +70,7 @@ Entry:
 	jsr set_sfx_routine
 
 	jsr IRQ.DisableCIA
+	jsr IRQ.DisableRestore
 	jsr REGISTERS.BankOutKernalAndBasic
 
 	jsr VIC.SetupRegisters

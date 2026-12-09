@@ -25,6 +25,29 @@ IRQ: {
 	}
 
 
+	DisableRestore: {
+
+		// RESTORE fires an NMI: with the kernal banked out it goes through $fffa,
+		// so point that (and the kernal's own vector) at an rti
+		lda #<NMI
+		sta REGISTERS.NMI_VECTOR
+		sta REGISTERS.KERNAL_NMI_VECTOR
+		lda #>NMI
+		sta REGISTERS.NMI_VECTOR + 1
+		sta REGISTERS.KERNAL_NMI_VECTOR + 1
+
+		rts
+
+	}
+
+
+	NMI: {
+
+		rti
+
+	}
+
+
 	SetupInterrupts: {
 
 		sei 	// disable interrupt flag
